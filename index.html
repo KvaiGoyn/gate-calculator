@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06356b">
+  <meta name="description" content="Предварительный расчёт секционных ворот с автоматикой, монтажом и доставкой.">
+  <title>Калькулятор стоимости ворот</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main id="main">
+    <header class="page-intro section-wrap">
+      <h1>Калькулятор стоимости ворот</h1>
+      <p class="page-lead">Укажите размеры проёма и выберите комплектацию, чтобы получить смету.</p>
+    </header>
+
+    <section class="calculator-layout section-wrap" aria-label="Расчёт стоимости ворот">
+      <form id="calculator-form" class="calculator-form">
+        <fieldset>
+          <legend>Размер проёма</legend>
+          <div class="input-row">
+            <label>Ширина, мм<input aria-label="Ширина, мм" name="width" type="number" min="2000" max="6000" step="1" value="3000" required inputmode="numeric"></label>
+            <label>Высота, мм<input aria-label="Высота, мм" name="height" type="number" min="1800" max="3500" step="1" value="2250" required inputmode="numeric"></label>
+          </div>
+          <p class="form-note">Ширина 2–6 м, высота 1,8–3,5 м.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Отделка</legend>
+          <div class="input-row">
+            <label>Цвет<select name="color" aria-label="Цвет" required></select></label>
+            <label>Поверхность<select name="surface" aria-label="Поверхность" required></select></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Управление, монтаж и доставка</legend>
+          <label>Управление<select name="drive" aria-label="Управление" required></select></label>
+          <label>Доставка<select name="delivery" aria-label="Доставка" required></select></label>
+          <label class="checkbox-label"><input type="checkbox" name="installation" checked><span>Добавить стандартный монтаж</span></label>
+          <p class="form-note">Подготовка проёма, электрика и нестандартные работы рассчитываются отдельно.</p>
+        </fieldset>
+      </form>
+
+      <aside class="quote-panel" id="estimate" aria-labelledby="estimate-title">
+        <h2 id="estimate-title">Предварительный расчёт</h2>
+        <p class="quote-size" id="quote-size">3000 × 2250 мм</p>
+        <div class="quote-lines" id="quote-lines" aria-label="Состав стоимости"></div>
+        <div class="quote-total" aria-live="polite"><span>Итого</span><strong id="quote-total">—</strong></div>
+        <p class="quote-error" id="quote-error" role="status"></p>
+        <button class="button button-yellow quote-submit" id="quote-submit" type="button">Отправить заявку <span aria-hidden="true">↗</span></button>
+        <p class="quote-status" id="quote-status" role="status"></p>
+        <span class="quote-version" id="quote-version"></span>
+      </aside>
+    </section>
+  </main>
+
+  <script type="application/json" id="price-data">
+  {
+    "version": "Тарифы от 15.10.2026",
+    "demo": true,
+    "currency": "RUB",
+    "series": "Секционные ворота",
+    "base": 39000,
+    "perSquareMeter": 6500,
+    "colors": {
+      "white": {"label": "Белый RAL 9016", "price": 0},
+      "anthracite": {"label": "Антрацит RAL 7016", "price": 6000},
+      "grey": {"label": "Серый алюминий", "price": 6000},
+      "wood": {"label": "Тёмный дуб", "price": 16000}
+    },
+    "surfaces": {
+      "smooth": {"label": "Гладкая", "price": 0},
+      "woodgrain": {"label": "Woodgrain", "price": 3500},
+      "micro": {"label": "Микроволна", "price": 6000}
+    },
+    "drives": {
+      "none": {"label": "Ручное управление", "price": 0},
+      "standard": {"label": "Стандартный привод", "price": 24500},
+      "comfort": {"label": "Привод + комплект безопасности", "price": 36500}
+    },
+    "installation": 16500,
+    "delivery": {
+      "pickup": {"label": "Самовывоз", "price": 0},
+      "spb": {"label": "В пределах КАД", "price": 4500},
+      "region": {"label": "До 50 км от КАД", "price": 8500}
+    }
+  }
+  </script>
+</body>
+</html>
